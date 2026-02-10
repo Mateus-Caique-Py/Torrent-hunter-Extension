@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 500px;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+    }
+    
+    .step {
+      margin: 15px 0;
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+    }
+    
+    .step-1 { border-color: #4CAF50; }
+    .step-2 { border-color: #FF9800; }
+    
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    
+    .step-title {
+      font-weight: bold;
+      font-size: 16px;
+    }
+    
+    .step-1 .step-title { color: #4CAF50; }
+    .step-2 .step-title { color: #FF9800; }
+    
+    .step-count {
+      background: #f0f0f0;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    
+    button {
+      padding: 10px 20px;
+      margin: 5px 0;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    
+    .btn-html { background: #4CAF50; color: white; }
+    .btn-cookie { background: #FF9800; color: white; }
+    .btn-copy { background: #2196F3; color: white; }
+    .btn-clear { background: #f44336; color: white; }
+    
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .results {
+      max-height: 200px;
+      overflow-y: auto;
+      margin: 10px 0;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    
+    .link-item {
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+      padding: 8px;
+      background: white;
+      border-radius: 4px;
+      border-left: 4px solid #4CAF50;
+    }
+    
+    .cookie-item {
+      border-left-color: #FF9800;
+      background: #FFF3E0;
+    }
+    
+    .link-number {
+      background: #f0f0f0;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-right: 10px;
+      font-size: 11px;
+      min-width: 25px;
+      text-align: center;
+    }
+    
+    .link-text {
+      flex-grow: 1;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 11px;
+    }
+    
+    .copy-btn {
+      padding: 4px 10px;
+      font-size: 12px;
+      background: #666;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    
+    .section-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #666;
+      font-size: 14px;
+    }
+    
+    .empty {
+      text-align: center;
+      color: #999;
+      padding: 20px;
+      font-style: italic;
+    }
+    
+    .total-link {
+      padding: 5px;
+      margin: 3px 0;
+      font-size: 11px;
+      word-break: break-all;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .notification {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      z-index: 10000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .actions button {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <h3 style="margin-top: 0;">🔍 Torrent Hunter</h3>
+  
+  <!-- STEP 1: HTML Scanner -->
+  <div class="step step-1">
+    <div class="step-header">
+      <div class="step-title">1: Buscar no HTML</div>
+      <div class="step-count" id="htmlCount">0</div>
+    </div>
+    <button id="scanHtml" class="btn-html">🔍 Buscar links no HTML</button>
+    <div class="results" id="htmlResults">
+      <div class="empty">Clique no botão para escanear o HTML da página</div>
+    </div>
+  </div>
+  
+<!-- Adicione este botão depois do scanCookiesBtn -->
+<div class="step step-2">
+  <div class="step-header">
+    <div class="step-title">2: Buscar em Cookies</div>
+    <div class="step-count" id="cookieCount">0</div>
+  </div>
+  <button id="scanCookies" class="btn-cookie">🍪 Buscar "magnet" em Cookies</button>
+  <button id="debugBtn" style="background: #9C27B0; color: white; margin-top: 5px;">
+    🔧 Debug Cookies
+  </button>
+  <div class="results" id="cookieResults">
+    <div class="empty">
+      Procura por cookies com "magnet" ou "btih"<br>
+      <small>Verifica TODOS os cookies do navegador</small>
+    </div>
+  </div>
+</div>
+  
+  <!-- TODOS OS LINKS -->
+  <div class="results" id="allResults">
+    <div class="empty">Nenhum link encontrado ainda</div>
+  </div>
+  
+  <!-- AÇÕES -->
+  <div class="actions">
+    <button id="copyAll" class="btn-copy">📋 Copiar Todos</button>
+    <button id="clearAll" class="btn-clear">🗑️ Limpar Tudo</button>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
